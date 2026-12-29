@@ -24,7 +24,7 @@ export function Header({ progress }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-blue-950 text-white px-4 pt-3.5 pb-3 shadow-md">
+    <header className="sticky top-0 z-20 bg-blue-950 text-white px-4 pt-[max(env(safe-area-inset-top),0.875rem)] pb-3 shadow-md">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 font-black text-sm tracking-tight shadow-inner">

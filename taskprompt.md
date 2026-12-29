@@ -118,8 +118,12 @@
 2. 로컬 개발 서버를 띄워 모바일 뷰포트(390×844) 기준으로 5개 탭 전체 흐름(오늘의 학습 → 강의 → 암기장 → 퀴즈/실전 스피킹 → 오답노트/백업)을 점검한다.
 3. 사용자가 자신의 PC 및 스마트폰(안드로이드/아이폰 홈 화면 추가)에서 바로 실행하고 사용할 수 있도록 간단한 실행/설치 안내를 제공한다.
 
-### 최종 보고 형식
-작업 완료 시 아래 항목을 간결하게 보고한다:
-1. 생성된 프로젝트 경로 및 핵심 기능 구현 결과
-2. 빌드/타입체크 및 UI 동작 검증 결과
-3. 로컬 실행 명령어 및 스마트폰에서 사용하는 방법
+## Task 6. Android APK 실기기 피드백 6대 개선 반영 (v1.1)
+
+실기기 테스트에서 발견된 아래 6가지 문제를 `PERSONA.md`, `agent.md`, `plan.md` 기준으로 모두 수정·반영한다.
+1. **전용 앱 아이콘 교체**: 기본 Capacitor 아이콘 대신 딥블루 배경 + 마이크/TS 심볼의 전용 `토스공부` 안드로이드 Adaptive Icon 및 전 해상도 `mipmap` PNG 교체
+2. **네이티브 원어민 TTS 수정**: `@capacitor-community/text-to-speech` 설치 및 `AndroidManifest.xml` `TTS_SERVICE` 쿼리 추가, 안드로이드에서 클릭 즉시 원어민 영어 발음(`0.8x`/`1.0x`) 재생 및 재생 중 상태 표시
+3. **실전 스피킹 자동 음성인식 채점 (셀프 채점 폐지)**: `@capacitor-community/speech-recognition` 설치 + `src/utils/autoGrader.ts` 구현 → 답변 중 실시간 영어 발화 텍스트 표시, 종료 시 **정확도/발화량/핵심 키워드 일치도 자동 채점(0~100점 + 예상 등급 + 맞은/놓친 키워드 하이라이트 + 채점관 3단계 자동 피드백)**, 70점 미만 오답노트 자동 등록
+4. **상단 상태바(작업표시줄) 겹침 해결**: Android `MainActivity.java`에서 `WindowCompat.setDecorFitsSystemWindows(window, true)` 및 상태바 색상 `#172554` 적용 + CSS `safe-area-inset` 패딩 추가
+5. **안드로이드 뒤로가기 키 지원**: `@capacitor/app` `backButton` 리스너 연동 → 이전 탭 복귀 / 홈 탭에서 2초 내 2회 누를 때만 종료 안내 토스트 후 종료
+6. **빌드 & APK 재배포**: `tsc`, `vite build`, `npx cap sync android` 검증 후 GitHub 푸시 → GitHub Actions에서 최신 `toss-study.apk` 자동 빌드·릴리스 확인

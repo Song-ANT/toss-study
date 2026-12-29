@@ -11,6 +11,8 @@ export const MOCK_QUESTIONS: MockQuestion[] = [
     prompt:
       'Welcome to Green Mart! Today, we are offering special discounts on fresh fruits, vegetables, and bakery items. If you have any questions, please visit our customer service desk near the main entrance. Thank you for shopping with us.',
     koreanHint: '나열 구문(fruits↑, vegetables↑, and bakery items↓) 억양과 쉼표 앞 끊어 읽기에 집중하세요.',
+    requiredKeywords: ['welcome', 'discounts', 'fruits', 'vegetables', 'questions', 'customer', 'entrance'],
+    minWordCount: 30,
     sampleAnswer:
       'Welcome to Green Mart! Today, / we are offering special discounts / on fresh fruits, vegetables, and bakery items. / If you have any questions, / please visit our customer service desk / near the main entrance. / Thank you for shopping with us.',
     rubricChecklist: [
@@ -40,6 +42,8 @@ export const MOCK_QUESTIONS: MockQuestion[] = [
     prompt:
       '[상황 이미지] 밝은 카페 테이블에 남녀 2명이 앉아 있습니다. 왼쪽 여자는 캐주얼한 셔츠를 입고 노트북 화면을 보며 미소 짓고 있고, 오른쪽 남자는 커피잔을 들고 이야기하고 있습니다. 배경에는 큰 창문과 화분들이 보입니다.',
     koreanHint: '4단 고정 틀: ① 실내/장소 → ② 왼쪽 여자(wearing/looking) → ③ 오른쪽 남자(holding/talking) → ④ 배경 + 마무리 분위기',
+    requiredKeywords: ['picture', 'indoors', 'woman', 'laptop', 'man', 'coffee', 'background'],
+    minWordCount: 25,
     sampleAnswer:
       'This is a picture taken indoors at a cafe. There are two people sitting at a table. On the left, a woman wearing a casual shirt is looking at her laptop and smiling. On the right, a man is holding a cup of coffee and talking to her. In the background, I can see large windows and some plants. Overall, the atmosphere looks very peaceful.',
     rubricChecklist: [
@@ -69,6 +73,8 @@ export const MOCK_QUESTIONS: MockQuestion[] = [
     prompt:
       'Do you prefer shopping online or shopping at a store? Give reasons for your answer.',
     koreanHint: '준비 시간 단 3초! 결론 선언 → First(시간 절약/편리함 카드) → Second(돈 절약 카드) 순서로 바로 내뱉으세요.',
+    requiredKeywords: ['prefer', 'online', 'first', 'convenient', 'save', 'time', 'second', 'money'],
+    minWordCount: 25,
     sampleAnswer:
       'I prefer shopping online. First, it is very convenient to use. I can save a lot of time because I do not have to go outside. I can use it anytime and anywhere. Second, I can save a lot of money. The price is very reasonable online. For these reasons, I prefer shopping online.',
     rubricChecklist: [
@@ -98,6 +104,8 @@ export const MOCK_QUESTIONS: MockQuestion[] = [
     prompt:
       'I heard that the Marketing Strategy Workshop will be held at 2:00 PM. Is that right?',
     koreanHint: '표에서 별표(*) 취소/변경 표시를 찾으세요! "Actually, that is not right. According to the schedule..." 패턴 사용!',
+    requiredKeywords: ['not right', 'schedule', 'workshop', 'canceled', '4'],
+    minWordCount: 12,
     tableData: {
       header: 'Annual Business Conference — May 15 (Grand Hotel)',
       rows: [
@@ -135,6 +143,8 @@ export const MOCK_QUESTIONS: MockQuestion[] = [
     prompt:
       'Do you agree or disagree with the following statement? Working from home is better than working in an office. Use specific reasons and examples to support your opinion.',
     koreanHint: '60초 4단 공식: 서론(동의 선언) → First(시간·편리함 카드) → Second(스트레스 해소 카드) → 결론(For these reasons...)',
+    requiredKeywords: ['agree', 'home', 'first', 'save', 'time', 'second', 'stress', 'reasons'],
+    minWordCount: 40,
     sampleAnswer:
       'I strongly agree that working from home is better than working in an office for two main reasons. First of all, I can save a lot of time and money. I do not have to go outside or commute every day. For example, when I work from home, I can save two hours a day and use the extra time for other things. Second, it helps me relieve my stress. I can work in a comfortable place and refresh my mind. It makes my life much easier and gives me a lot of energy. For these reasons, I believe working from home is the best choice.',
     rubricChecklist: [

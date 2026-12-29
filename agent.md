@@ -43,10 +43,13 @@
 - 유튜브 영상은 앱 내부 iframe으로 가두지 않고, 사용자가 카드를 눌렀을 때 **모바일 유튜브 앱으로 바로 넘어가서 시청**할 수 있도록 외부 링크(`https://youtu.be/<id>` 또는 `https://www.youtube.com/watch?v=<id>`, `target="_blank" rel="noopener noreferrer"`)로 구현합니다.
 - 각 영상 카드에는 **시청 완료 체크박스**, **개인 메모**, **채점관 핵심 포인트(`examinerFocus`)**를 함께 제공합니다.
 
-### ③ 음성(TTS) 및 녹음(Speaking Test) 규칙
-- **원어민 음성 듣기**: 별도 오디오 파일 호스팅 없이 `window.speechSynthesis` (Web Speech API, `en-US`)를 사용하며, 재생 속도 조절(`0.8x` 노베이스용 / `1.0x` 실전용)을 지원합니다.
-- **실전 스피킹 테스트**: 파트별 실제 토스 타이머(준비/답변 시간 카운트다운) + `MediaRecorder` API 기반 내 목소리 녹음 및 다시 듣기를 구현합니다.
-- 마이크/TTS 권한 미지원 환경에서도 앱이 깨지지 않도록 명확한 안내 메시지와 대체 흐름을 제공합니다.
+### ③ 음성(TTS), 자동 채점(STT) 및 안드로이드 네이티브 규칙
+- **원어민 음성 듣기 (Native TTS)**: 안드로이드 WebView에서는 브라우저 `speechSynthesis`가 무음/미동작하는 경우가 많으므로, 네이티브 앱에서는 `@capacitor-community/text-to-speech` 플러그인(`en-US`, `0.8x`/`1.0x`)을 우선 사용하고 웹 브라우저에서는 `window.speechSynthesis`로 fallback 합니다. (`AndroidManifest.xml`에 `TTS_SERVICE` 쿼리 필수)
+- **실전 스피킹 자동 채점 (Native STT)**: 노베이스 학습자에게 주관적 셀프 채점을 요구하지 않습니다. `@capacitor-community/speech-recognition`(네이티브) 및 Web `SpeechRecognition`(웹)으로 영어 발화를 실시간 텍스트 변환한 뒤, 발화량·핵심 키워드·만능문장 일치율을 자동 채점(0~100점 + 예상 등급 + 맞은/놓친 키워드 하이라이트)하고 채점관 3단계 피드백을 제공합니다.
+- **안드로이드 시스템 UI & 뒤로가기 처리**:
+  - 상단 상태표시줄(작업표시줄)과 하단 네비게이션 바에 앱 UI가 겹치지 않도록 Android `setDecorFitsSystemWindows(true)` 및 CSS `safe-area-inset`을 적용합니다.
+  - `@capacitor/app`의 `backButton` 리스너를 등록해 탭 이동 히스토리 뒤로가기를 지원하고, 홈(`오늘의 학습`)에서 2초 내 2회 눌렀을 때만 앱이 종료되도록 합니다.
+  - 앱 이름은 **`토스공부`**로 통일하며, 기본 Capacitor 아이콘 대신 전용 `토스공부` 런처 아이콘을 적용합니다.
 
 ### ④ 오답노트 및 데이터 영속성
 - 퀴즈에서 틀린 단어·만능문장 및 실전 스피킹 셀프 채점표에서 미달된 항목은 자동으로 **오답노트**에 누적되고, 재시험 통과 시 해제할 수 있어야 합니다.

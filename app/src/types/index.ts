@@ -59,6 +59,18 @@ export interface FeedbackThreeStep {
   prescription: string;
 }
 
+export interface AutoGradeResult {
+  score: number;
+  passed: boolean;
+  estimatedGrade: 'AL' | 'IH' | 'IM3' | 'IM2' | 'IM1' | 'IL' | 'NH';
+  wordCount: number;
+  targetWordCount: number;
+  matchedKeywords: string[];
+  missedKeywords: string[];
+  readingBreakdown?: { word: string; hit: boolean }[];
+  feedback: FeedbackThreeStep;
+}
+
 export interface MockQuestion {
   id: string;
   day: number;
@@ -68,6 +80,8 @@ export interface MockQuestion {
   speakSeconds: number;
   prompt: string;
   koreanHint: string;
+  requiredKeywords: string[];
+  minWordCount: number;
   tableData?: {
     header: string;
     rows: { col1: string; col2: string; note?: string }[];

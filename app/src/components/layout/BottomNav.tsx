@@ -18,7 +18,7 @@ const TABS: { id: TabId; label: string; icon: typeof CalendarCheck }[] = [
 export function BottomNav({ activeTab, onChange, wrongCount }: BottomNavProps) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none">
-      <div className="w-full max-w-md bg-white border-t border-slate-200 px-1 pt-1.5 pb-2 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pointer-events-auto">
+      <div className="w-full max-w-md bg-white border-t border-slate-200 px-1 pt-1.5 pb-[max(env(safe-area-inset-bottom),0.5rem)] shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pointer-events-auto">
         <div className="grid grid-cols-5 gap-0.5">
           {TABS.map((tab) => {
             const Icon = tab.icon;

@@ -14,8 +14,9 @@
 | **스타일링** | **Tailwind CSS + Lucide Icons** | 모바일 우선(Mobile-First) UI를 빠르고 일관되게 구축, 큰 터치 영역 구현 용이 |
 | **PWA 지원** | **Web App Manifest (`manifest.json`) + Service Worker** | 안드로이드/아이폰 브라우저에서 "홈 화면에 추가"로 일반 앱처럼 전체화면 실행 |
 | **상태 & 영속성** | **React Context + `LocalStorage`** | 로그인/DB 서버 없이 스마트폰 기기에 진도·체크·메모·오답노트 영구 저장 (+ JSON 백업/복원) |
-| **음성 기능** | **Web Speech API (`speechSynthesis`)** | 별도 MP3 서버 없이 영어 단어·만능문장 원어민 발음(`en-US`) 재생 및 속도 조절(`0.8x`/`1.0x`) |
-| **녹음 & 타이머** | **MediaRecorder API + Web Audio API** | 실제 토스 준비/답변 타이머, 시험장 비프음(Beep) 합성, 내 목소리 녹음 및 다시 듣기 |
+| **앱 이름 & 배포** | **토스공부 (Capacitor Android APK + GitHub Pages)** | 전용 `토스공부` 아이콘, Android 상태바 여백(`setDecorFitsSystemWindows`), 하드웨어 뒤로가기 히스토리 지원 |
+| **음성 기능 (TTS)** | **`@capacitor-community/text-to-speech` + Web Speech fallback** | 안드로이드 WebView에서도 원어민 발음(`en-US`, `0.8x`/`1.0x`) 100% 정상 출력 |
+| **자동 채점 (STT)** | **`@capacitor-community/speech-recognition` + `autoGrader.ts`** | 셀프 채점 폐지 → 실시간 영어 음성인식으로 발화량·핵심 키워드·읽기 정확도를 자동 채점(0~100점, 예상 등급, 맞은/놓친 단어 표시) |
 | **유튜브 연동** | **External Deep Link (`https://youtu.be/...`)** | 모바일 브라우저에서 클릭 시 설치된 **유튜브 앱(YouTube App)**으로 자동 전환 |
 
 ---

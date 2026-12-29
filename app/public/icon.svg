@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#1e3a8a"/>
-  <circle cx="64" cy="48" r="18" fill="#60a5fa"/>
-  <path d="M40 76c0-10 10-16 24-16s24 6 24 16v10H40V76z" fill="#ffffff"/>
-  <text x="64" y="112" text-anchor="middle" fill="#bfdbfe" font-family="system-ui, sans-serif" font-weight="800" font-size="18">토스공부</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <rect width="108" height="108" rx="24" fill="#1E3A8A"/>
+  <path fill="#2563EB" d="M26,34 C26,26.27 32.27,20 40,20 L68,20 C75.73,20 82,26.27 82,34 L82,62 C82,69.73 75.73,76 68,76 L50,76 L37,86 L37,76 L40,76 C32.27,76 26,69.73 26,62 Z"/>
+  <rect x="46" y="30" width="16" height="28" rx="8" fill="#FFFFFF"/>
+  <path fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" d="M39,49 C39,57.28 45.72,64 54,64 C62.28,64 69,57.28 69,49 M54,64 L54,71 M46,71 L62,71"/>
+  <circle cx="73" cy="39.5" r="2.5" fill="#FDE047"/>
+  <circle cx="35" cy="39.5" r="2.5" fill="#93C5FD"/>
 </svg>
