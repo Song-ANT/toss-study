@@ -5,6 +5,9 @@ app/node_modules/
 # Build outputs
 dist/
 app/dist/
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
 *.local
 
 # OS & Editor
