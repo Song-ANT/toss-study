@@ -1,0 +1,18 @@
+{
+  "name": "토스공부 - 노베이스 1달 토익스피킹 합격",
+  "short_name": "토스공부",
+  "description": "평일 20일 하루 1~2시간, 채점관 멘토와 함께하는 노베이스 토익스피킹 합격 앱",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

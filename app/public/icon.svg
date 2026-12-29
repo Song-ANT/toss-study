@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#1e3a8a"/>
+  <circle cx="64" cy="48" r="18" fill="#60a5fa"/>
+  <path d="M40 76c0-10 10-16 24-16s24 6 24 16v10H40V76z" fill="#ffffff"/>
+  <text x="64" y="112" text-anchor="middle" fill="#bfdbfe" font-family="system-ui, sans-serif" font-weight="800" font-size="18">토스공부</text>
+</svg>
